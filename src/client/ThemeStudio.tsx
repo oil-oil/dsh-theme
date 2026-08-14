@@ -199,8 +199,6 @@ export function ThemeStudio({
   const preference = useStore((state) => state.preference);
   const saveStatus = useStore((state) => state.saveStatus);
   const settings = useStore((state) => state.settings);
-  const settingsStatus = useStore((state) => state.settingsStatus);
-  const writable = useStore((state) => state.writable);
   const activePreset = themePresetIdOf(settings);
   const [paletteMode, setPaletteMode] = React.useState<"light" | "dark">(
     activeScheme,
@@ -224,15 +222,11 @@ export function ThemeStudio({
   }));
 
   const statusText =
-    settingsStatus === "loading"
-      ? t("status.loading")
-      : !writable
-        ? t("status.local")
-        : saveStatus === "saving"
-          ? t("status.saving")
-          : saveStatus === "error"
-            ? t("status.error")
-            : t("status.saved");
+    saveStatus === "saving"
+      ? t("status.saving")
+      : saveStatus === "error"
+        ? t("status.error")
+        : t("status.saved");
 
   return (
     <div data-appearance-studio>

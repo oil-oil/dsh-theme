@@ -7,37 +7,29 @@ import {
 } from "../theme-settings.js";
 
 export type SaveStatus = "idle" | "saving" | "error";
-export type SettingsStatus = "loading" | "ready" | "unavailable";
-
 export interface ThemeStudioState {
   activeScheme: "light" | "dark";
   preference: ThemePreference;
   saveStatus: SaveStatus;
   settings: ThemeStudioSettings;
-  settingsStatus: SettingsStatus;
-  writable: boolean;
 }
 
-export function createThemeStudioStore() {
+export function createThemeStudioStore(
+  initialSettings = DEFAULT_THEME_STUDIO_SETTINGS,
+) {
   return defineStore({
     init: (): ThemeStudioState => ({
       activeScheme: "light",
       preference: "system",
       saveStatus: "idle",
-      settings: { ...DEFAULT_THEME_STUDIO_SETTINGS },
-      settingsStatus: "loading",
-      writable: false,
+      settings: { ...initialSettings },
     }),
     actions: {
       syncSettings: (
         draft,
         settings: ThemeStudioSettings,
-        status: SettingsStatus,
-        writable: boolean,
       ) => {
         draft.settings = { ...settings };
-        draft.settingsStatus = status;
-        draft.writable = writable;
       },
       syncTheme: (
         draft,

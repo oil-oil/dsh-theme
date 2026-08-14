@@ -12,7 +12,7 @@
   <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-0.1.0--rc.6-3167E3?style=flat-square">
 </p>
 
-`dsh-theme` is a standalone community plugin for customizing the DeepSeek Harness Web UI. Changes are applied immediately and saved to the active Harness profile.
+`dsh-theme` is a standalone community plugin for customizing the DeepSeek Harness Web UI. Changes are applied immediately and restored on refresh in the current browser.
 
 ## Features
 
@@ -21,7 +21,7 @@
 - Live accent, background, foreground, surface, and sidebar color controls.
 - Separate UI and code font families.
 - Separate UI and code font sizes.
-- Theme settings stored through the official Harness Settings API.
+- Versioned browser-local theme settings that survive refreshes.
 
 ## Install
 
@@ -48,7 +48,9 @@ npx @deepseek-ai/dsh plugin --profile web add ./dsh-theme
 
 ## Scope
 
-The plugin uses the official Harness Theme, Settings, and Slot APIs. Font families and semantic font sizes can therefore be changed without replacing Harness components.
+The plugin uses the official Harness Theme and Slot APIs. Font families and semantic font sizes can therefore be changed without replacing Harness components.
+
+DeepSeek Harness Developer Preview does not yet expose third-party settings namespaces to Web clients. Theme values are therefore stored under the current Harness origin in browser storage; they do not sync across browsers or profiles on different origins.
 
 Harness does not currently expose a global radius token. `dsh-theme` intentionally avoids fragile global CSS overrides, so component radius customization is not included.
 

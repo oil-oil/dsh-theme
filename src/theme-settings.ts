@@ -1,5 +1,3 @@
-export const THEME_STUDIO_NAMESPACE = "dsh-theme";
-
 export const THEME_COLOR_FIELDS = [
   "lightAccent",
   "lightBackground",
@@ -74,12 +72,12 @@ export const DEFAULT_THEME_STUDIO_SETTINGS: ThemeStudioSettings = {
   lightBackground: "#FFFFFF",
   lightForeground: "#0D0D0D",
   lightSurface: "#F7F7F7",
-  lightSidebar: "#FCFCFC",
+  lightSidebar: "#FFFFFF",
   darkAccent: "#5AA7F2",
   darkBackground: "#111111",
   darkForeground: "#F4F4F4",
   darkSurface: "#1A1A1A",
-  darkSidebar: "#0D0D0D",
+  darkSidebar: "#111111",
   uiFont: "system",
   codeFont: "sf-mono",
   uiFontSize: 14,
