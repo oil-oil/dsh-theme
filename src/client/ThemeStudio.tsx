@@ -63,6 +63,7 @@ const COLOR_ROWS = [
   ["background", "color.background"],
   ["foreground", "color.foreground"],
   ["surface", "color.surface"],
+  ["inlineCode", "color.inlineCode"],
   ["sidebar", "color.sidebar"],
 ] as const;
 
@@ -175,6 +176,7 @@ function PalettePreview({
     settings[`${prefix}Background`],
     settings[`${prefix}Foreground`],
     settings[`${prefix}Surface`],
+    settings[`${prefix}InlineCode`],
   ];
 
   return (

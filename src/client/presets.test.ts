@@ -47,6 +47,7 @@ describe("theme presets", () => {
         const background = palette[`${prefix}Background`];
         const foreground = palette[`${prefix}Foreground`];
         const surface = palette[`${prefix}Surface`];
+        const inlineCode = palette[`${prefix}InlineCode`];
         const accent = palette[`${prefix}Accent`];
 
         expect(
@@ -56,6 +57,10 @@ describe("theme presets", () => {
         expect(
           contrast(foreground, surface),
           `${id} ${mode} surface text`,
+        ).toBeGreaterThanOrEqual(7);
+        expect(
+          contrast(foreground, inlineCode),
+          `${id} ${mode} inline code text`,
         ).toBeGreaterThanOrEqual(7);
         expect(
           contrast(accent, background),

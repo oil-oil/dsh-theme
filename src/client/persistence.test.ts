@@ -4,6 +4,7 @@ import {
   DEFAULT_THEME_STUDIO_SETTINGS,
   type ThemeStudioSettings,
 } from "../theme-settings.js";
+import { getThemePreset } from "./presets.js";
 import {
   loadThemeStudioSettings,
   saveThemeStudioSettings,
@@ -46,6 +47,25 @@ describe("theme persistence", () => {
     expect(loadThemeStudioSettings(memoryStorage("{}"))).toEqual(
       DEFAULT_THEME_STUDIO_SETTINGS,
     );
+  });
+
+  it("adds inline-code colors to themes saved before the field existed", () => {
+    const proof = getThemePreset("proof").palette;
+    const {
+      lightInlineCode: _lightInlineCode,
+      darkInlineCode: _darkInlineCode,
+      ...legacySettings
+    } = {
+      ...DEFAULT_THEME_STUDIO_SETTINGS,
+      ...proof,
+    };
+
+    expect(
+      loadThemeStudioSettings(memoryStorage(JSON.stringify(legacySettings))),
+    ).toEqual({
+      ...DEFAULT_THEME_STUDIO_SETTINGS,
+      ...proof,
+    });
   });
 
   it("reports a rejected write without changing the preview source", () => {

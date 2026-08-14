@@ -3,6 +3,21 @@ export const THEME_COLOR_FIELDS = [
   "lightBackground",
   "lightForeground",
   "lightSurface",
+  "lightInlineCode",
+  "lightSidebar",
+  "darkAccent",
+  "darkBackground",
+  "darkForeground",
+  "darkSurface",
+  "darkInlineCode",
+  "darkSidebar",
+] as const;
+
+const LEGACY_THEME_COLOR_FIELDS = [
+  "lightAccent",
+  "lightBackground",
+  "lightForeground",
+  "lightSurface",
   "lightSidebar",
   "darkAccent",
   "darkBackground",
@@ -55,11 +70,13 @@ export interface ThemeStudioSettings {
   lightBackground: string;
   lightForeground: string;
   lightSurface: string;
+  lightInlineCode: string;
   lightSidebar: string;
   darkAccent: string;
   darkBackground: string;
   darkForeground: string;
   darkSurface: string;
+  darkInlineCode: string;
   darkSidebar: string;
   uiFont: UiFontId;
   codeFont: CodeFontId;
@@ -72,11 +89,13 @@ export const DEFAULT_THEME_STUDIO_SETTINGS: ThemeStudioSettings = {
   lightBackground: "#FFFFFF",
   lightForeground: "#0D0D0D",
   lightSurface: "#F7F7F7",
+  lightInlineCode: "#F0F0F0",
   lightSidebar: "#FFFFFF",
   darkAccent: "#5AA7F2",
   darkBackground: "#111111",
   darkForeground: "#F4F4F4",
   darkSurface: "#1A1A1A",
+  darkInlineCode: "#282828",
   darkSidebar: "#111111",
   uiFont: "system",
   codeFont: "sf-mono",
@@ -97,18 +116,66 @@ function isOneOf<const Value>(
   return candidates.includes(value as Value);
 }
 
+function mixHex(
+  foreground: string,
+  foregroundWeight: number,
+  background: string,
+): string {
+  const channels = (value: string) =>
+    [1, 3, 5].map((start) =>
+      Number.parseInt(value.slice(start, start + 2), 16),
+    );
+  const foregroundChannels = channels(foreground);
+  const backgroundChannels = channels(background);
+
+  return `#${foregroundChannels
+    .map((channel, index) =>
+      Math.round(
+        channel * foregroundWeight +
+          backgroundChannels[index]! * (1 - foregroundWeight),
+      )
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`.toUpperCase();
+}
+
 export function decodeThemeStudioSettings(
   section: unknown,
 ): ThemeStudioSettings | undefined {
   if (section === null || typeof section !== "object") return undefined;
 
   const record = section as Record<string, unknown>;
-  for (const field of THEME_COLOR_FIELDS) {
+  for (const field of LEGACY_THEME_COLOR_FIELDS) {
     if (!isHexColor(record[field])) return undefined;
   }
 
+  for (const field of THEME_COLOR_FIELDS) {
+    if (record[field] !== undefined && !isHexColor(record[field])) {
+      return undefined;
+    }
+  }
+
+  const legacyInlineCode = {
+    lightInlineCode: mixHex(
+      record.lightForeground as string,
+      0.06,
+      record.lightBackground as string,
+    ),
+    darkInlineCode: mixHex(
+      record.darkForeground as string,
+      0.1,
+      record.darkBackground as string,
+    ),
+  };
   const colors = Object.fromEntries(
-    THEME_COLOR_FIELDS.map((field) => [field, record[field]]),
+    THEME_COLOR_FIELDS.map((field) => {
+      const fallback =
+        field === "lightInlineCode" || field === "darkInlineCode"
+          ? legacyInlineCode[field]
+          : DEFAULT_THEME_STUDIO_SETTINGS[field];
+      return [field, isHexColor(record[field]) ? record[field] : fallback];
+    }),
   ) as Pick<ThemeStudioSettings, ThemeColorField>;
 
   return {

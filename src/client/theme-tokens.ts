@@ -11,6 +11,7 @@ interface Palette {
   background: string;
   foreground: string;
   surface: string;
+  inlineCode: string;
   sidebar: string;
 }
 
@@ -130,6 +131,7 @@ function palette(
     background: settings[`${prefix}Background`],
     foreground: settings[`${prefix}Foreground`],
     surface: settings[`${prefix}Surface`],
+    inlineCode: settings[`${prefix}InlineCode`],
     sidebar: settings[`${prefix}Sidebar`],
   };
 }
@@ -192,6 +194,9 @@ export function buildThemeTokenOverrides(
     ),
     "--dsw-alias-label-dimmed": pair((colors) =>
       mix(colors.foreground, 28, colors.background),
+    ),
+    "--dsw-alias-markdown-inline-code": pair(
+      (colors) => colors.inlineCode,
     ),
     "--dsw-alias-state-business-primary": pair((colors) => colors.accent),
     "--dsw-alias-state-business-tertiary": pair((colors) =>

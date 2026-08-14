@@ -55,6 +55,16 @@ describe("theme token overrides", () => {
     });
   });
 
+  it("maps inline markdown code to its configured theme color", () => {
+    const settings = settingsFor("proof");
+    const tokens = buildThemeTokenOverrides(settings);
+
+    expect(tokens["--dsw-alias-markdown-inline-code"]).toEqual({
+      light: settings.lightInlineCode,
+      dark: settings.darkInlineCode,
+    });
+  });
+
   it("maps interface and code font families through Harness theme tokens", () => {
     const settings = {
       ...DEFAULT_THEME_STUDIO_SETTINGS,
