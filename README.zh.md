@@ -1,0 +1,55 @@
+[English](README.md) | 中文
+
+<div align="center">
+  <img src="assets/readme/deepseek-harness.svg" width="64" alt="DeepSeek Harness Logo">
+  <h1>dsh-theme</h1>
+  <p>实时定制 DeepSeek Harness 的界面主题。</p>
+</div>
+
+`dsh-theme` 是一个独立的社区插件，用于定制 DeepSeek Harness Web UI。修改会立即生效，并保存到当前 Harness profile。
+
+## 功能
+
+- 浅色、深色和跟随系统三种模式。
+- 九组精选主题：清透蓝、暖纸绿、森林绿、冷白蓝、暖砂棕、冷灰紫、柔和灰、高对比蓝和玫瑰雾。
+- 实时调整强调色、背景色、文字色、表面色和侧栏色。
+- 分别设置界面字体和代码字体。
+- 分别设置界面字号和代码字号。
+- 通过 Harness 官方 Settings API 持久化配置。
+
+## 安装
+
+```sh
+npx @deepseek-ai/dsh plugin --profile web add github:oil-oil/dsh-theme
+```
+
+重启 `web` profile，然后打开**设置 → 外观**。
+
+## 开发
+
+```sh
+pnpm install
+pnpm test
+pnpm typecheck
+pnpm build
+```
+
+本地开发时可以直接安装目录：
+
+```sh
+npx @deepseek-ai/dsh plugin --profile web add ./dsh-theme
+```
+
+## 能力边界
+
+插件只使用 Harness 官方 Theme、Settings 和 Slot API，因此可以在不替换 Harness 组件的情况下修改字体类型和语义字号。
+
+Harness 目前没有提供统一的全局圆角 Token。`dsh-theme` 不使用脆弱的全局 CSS 覆盖，因此暂不支持修改组件圆角。
+
+## 开源协议
+
+[MIT](LICENSE)
+
+---
+
+这是一个独立的社区项目，与 DeepSeek 无隶属或背书关系。DeepSeek Harness Logo 来自 [DeepSeek Harness 官方仓库](https://github.com/deepseek-ai/deepseek-harness)，仅用于标明插件兼容的平台。
