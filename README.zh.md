@@ -1,10 +1,16 @@
-[English](README.md) | 中文
+<p align="center">
+  <img src="./assets/readme/hero.svg" alt="dsh-theme：实时定制 DeepSeek Harness 的配色与字体" width="100%">
+</p>
 
-<div align="center">
-  <img src="assets/readme/deepseek-harness.svg" width="64" alt="DeepSeek Harness Logo">
-  <h1>dsh-theme</h1>
-  <p>实时定制 DeepSeek Harness 的界面主题。</p>
-</div>
+<p align="center">
+  <a href="./README.md">English</a> | 中文
+</p>
+
+<p align="center">
+  <a href="https://github.com/oil-oil/dsh-theme/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/oil-oil/dsh-theme/ci.yml?style=flat-square&amp;label=CI"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3167E3?style=flat-square"></a>
+  <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-0.1.0--rc.6-3167E3?style=flat-square">
+</p>
 
 `dsh-theme` 是一个独立的社区插件，用于定制 DeepSeek Harness Web UI。修改会立即生效，并保存到当前 Harness profile。
 

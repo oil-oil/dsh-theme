@@ -1,10 +1,16 @@
-English | [中文](README.zh.md)
+<p align="center">
+  <img src="./assets/readme/hero.svg" alt="dsh-theme: live palettes and typography for DeepSeek Harness" width="100%">
+</p>
 
-<div align="center">
-  <img src="assets/readme/deepseek-harness.svg" width="64" alt="DeepSeek Harness logo">
-  <h1>dsh-theme</h1>
-  <p>Live theme editing for DeepSeek Harness.</p>
-</div>
+<p align="center">
+  English | <a href="./README.zh.md">中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/oil-oil/dsh-theme/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/oil-oil/dsh-theme/ci.yml?style=flat-square&amp;label=CI"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3167E3?style=flat-square"></a>
+  <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-0.1.0--rc.6-3167E3?style=flat-square">
+</p>
 
 `dsh-theme` is a standalone community plugin for customizing the DeepSeek Harness Web UI. Changes are applied immediately and saved to the active Harness profile.
 
