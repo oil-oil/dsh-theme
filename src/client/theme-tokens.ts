@@ -231,10 +231,12 @@ export function buildThemeTokenOverrides(
       mix(colors.accent, 20, colors.background),
     ),
 
-    // TurnStatus currently consumes the static DeepSeek scale directly instead
-    // of a semantic alias. Keep the exception centralized until Harness exposes
-    // a dedicated status token.
+    // TurnStatus and the StateDot "ongoing" step currently consume the static
+    // DeepSeek scale directly instead of a semantic alias. Keep the exceptions
+    // centralized until Harness exposes a dedicated status token: 500/200 carry
+    // the TurnStatus shimmer, 450 carries the ongoing (loading) status dot.
     "--dsw-static-deepseek-500": pair((colors) => colors.accent),
+    "--dsw-static-deepseek-450": pair((colors) => colors.accent),
     "--dsw-static-deepseek-200": pair((colors) =>
       mix(colors.accent, 36, colors.background),
     ),
