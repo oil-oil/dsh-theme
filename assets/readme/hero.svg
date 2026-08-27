@@ -16,7 +16,7 @@
 
     <g transform="translate(0 246)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="650">
       <rect width="132" height="40" rx="20" fill="#E9EFFF"/>
-      <text x="66" y="26" text-anchor="middle" fill="#3158B7">14 PALETTES</text>
+      <text x="66" y="26" text-anchor="middle" fill="#3158B7">15 THEMES</text>
       <rect x="144" width="142" height="40" rx="20" fill="#EEF6F1"/>
       <text x="215" y="26" text-anchor="middle" fill="#347055">LIVE PREVIEW</text>
       <rect x="298" width="132" height="40" rx="20" fill="#F2F4F7"/>
@@ -37,7 +37,7 @@
     <text x="28" y="93" fill="#667085" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="17">Theme</text>
     <g transform="translate(28 108)">
       <rect width="436" height="52" rx="12" fill="#FFFFFF" stroke="#CAD3DD"/>
-      <text x="16" y="33" fill="#1D2939" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Clear Blue</text>
+      <text x="16" y="33" fill="#1D2939" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Lucid</text>
       <g transform="translate(250 13)">
         <rect width="39" height="26" rx="6" fill="#3167E3"/>
         <rect x="37" width="39" height="26" fill="#FFFFFF"/>

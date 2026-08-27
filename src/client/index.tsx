@@ -22,7 +22,7 @@ import {
   loadThemeStudioSettings,
   saveThemeStudioSettings,
 } from "./persistence.js";
-import { getThemePreset, type ThemePresetId } from "./presets.js";
+import { themePresetSettings, type ThemePresetId } from "./presets.js";
 import { createThemeStudioStore } from "./store.js";
 import { ThemeStudio, type ThemeStudioInjected } from "./ThemeStudio.js";
 import { buildThemeTokenOverrides } from "./theme-tokens.js";
@@ -101,7 +101,7 @@ export function apply(ctx: ClientContext): void {
   };
 
   const applyPreset = (id: ThemePresetId) => {
-    applySettings({ ...currentSettings, ...getThemePreset(id).palette });
+    applySettings(themePresetSettings(id));
   };
 
   const resetTheme = () => {

@@ -1,6 +1,7 @@
 import type {
   ThemeColorField,
   ThemeStudioSettings,
+  ThemeTypographyField,
 } from "../theme-settings.js";
 
 export const THEME_PRESET_IDS = [
@@ -18,14 +19,20 @@ export const THEME_PRESET_IDS = [
   "midnight",
   "folio",
   "porcelain",
+  "carbon",
 ] as const;
 
 export type ThemePresetId = (typeof THEME_PRESET_IDS)[number];
 export type ThemePaletteSettings = Pick<ThemeStudioSettings, ThemeColorField>;
+export type ThemeTypographySettings = Pick<
+  ThemeStudioSettings,
+  ThemeTypographyField
+>;
 
 export interface ThemePreset {
   id: ThemePresetId;
   palette: ThemePaletteSettings;
+  typography: ThemeTypographySettings;
 }
 
 export const THEME_PRESETS: readonly ThemePreset[] = [
@@ -45,6 +52,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkInlineCode: "#282828",
       darkSidebar: "#111111",
     },
+    typography: {
+      uiFont: "system",
+      codeFont: "sf-mono",
+      uiFontSize: 14,
+      codeFontSize: 12,
+    },
   },
   {
     id: "proof",
@@ -61,6 +74,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkSurface: "#222622",
       darkInlineCode: "#2C2F2C",
       darkSidebar: "#171A17",
+    },
+    typography: {
+      uiFont: "serif",
+      codeFont: "menlo",
+      uiFontSize: 15,
+      codeFontSize: 13,
     },
   },
   {
@@ -79,6 +98,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkInlineCode: "#2C302D",
       darkSidebar: "#181C1A",
     },
+    typography: {
+      uiFont: "rounded",
+      codeFont: "jetbrains",
+      uiFontSize: 14,
+      codeFontSize: 13,
+    },
   },
   {
     id: "github",
@@ -95,6 +120,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkSurface: "#161B22",
       darkInlineCode: "#23272D",
       darkSidebar: "#0D1117",
+    },
+    typography: {
+      uiFont: "system",
+      codeFont: "sf-mono",
+      uiFontSize: 14,
+      codeFontSize: 12,
     },
   },
   {
@@ -113,6 +144,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkInlineCode: "#34332E",
       darkSidebar: "#1F1F1D",
     },
+    typography: {
+      uiFont: "avenir",
+      codeFont: "menlo",
+      uiFontSize: 15,
+      codeFontSize: 13,
+    },
   },
   {
     id: "linear",
@@ -129,6 +166,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkSurface: "#202127",
       darkInlineCode: "#2A2B30",
       darkSidebar: "#15161B",
+    },
+    typography: {
+      uiFont: "inter",
+      codeFont: "jetbrains",
+      uiFontSize: 14,
+      codeFontSize: 13,
     },
   },
   {
@@ -147,6 +190,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkInlineCode: "#2D2D2D",
       darkSidebar: "#191919",
     },
+    typography: {
+      uiFont: "system",
+      codeFont: "sf-mono",
+      uiFontSize: 14,
+      codeFontSize: 12,
+    },
   },
   {
     id: "raycast",
@@ -163,6 +212,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkSurface: "#1F1F1F",
       darkInlineCode: "#2A2A2A",
       darkSidebar: "#141414",
+    },
+    typography: {
+      uiFont: "system",
+      codeFont: "sf-mono",
+      uiFontSize: 14,
+      codeFontSize: 12,
     },
   },
   {
@@ -181,6 +236,12 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       darkInlineCode: "#333140",
       darkSidebar: "#201E2C",
     },
+    typography: {
+      uiFont: "avenir",
+      codeFont: "fira-code",
+      uiFontSize: 15,
+      codeFontSize: 13,
+    },
   },
   {
     id: "graphite",
@@ -190,13 +251,19 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       lightForeground: "#111111",
       lightSurface: "#F3F3F3",
       lightInlineCode: "#EDEDED",
-      lightSidebar: "#FCFCFC",
+      lightSidebar: "#F3F3F3",
       darkAccent: "#E08A8A",
       darkBackground: "#171717",
       darkForeground: "#F1F1F1",
       darkSurface: "#222222",
       darkInlineCode: "#2C2C2C",
-      darkSidebar: "#171717",
+      darkSidebar: "#222222",
+    },
+    typography: {
+      uiFont: "avenir",
+      codeFont: "menlo",
+      uiFontSize: 15,
+      codeFontSize: 13,
     },
   },
   {
@@ -207,13 +274,19 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       lightForeground: "#1F0909",
       lightSurface: "#E8E7DF",
       lightInlineCode: "#DAD8D0",
-      lightSidebar: "#F3F2EE",
+      lightSidebar: "#E8E7DF",
       darkAccent: "#7CC4E4",
       darkBackground: "#211C1A",
       darkForeground: "#F1E8DF",
       darkSurface: "#2C2522",
       darkInlineCode: "#352D29",
-      darkSidebar: "#211C1A",
+      darkSidebar: "#2C2522",
+    },
+    typography: {
+      uiFont: "serif",
+      codeFont: "menlo",
+      uiFontSize: 16,
+      codeFontSize: 13,
     },
   },
   {
@@ -224,13 +297,19 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       lightForeground: "#202B33",
       lightSurface: "#EDF1F3",
       lightInlineCode: "#E3E8EB",
-      lightSidebar: "#F7F9FA",
+      lightSidebar: "#EDF1F3",
       darkAccent: "#6DC1E7",
       darkBackground: "#363B40",
       darkForeground: "#F2F5F7",
       darkSurface: "#474D54",
       darkInlineCode: "#2E3033",
-      darkSidebar: "#363B40",
+      darkSidebar: "#2E3033",
+    },
+    typography: {
+      uiFont: "system",
+      codeFont: "sf-mono",
+      uiFontSize: 15,
+      codeFontSize: 13,
     },
   },
   {
@@ -241,13 +320,19 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       lightForeground: "#2E2E33",
       lightSurface: "#F8F8F8",
       lightInlineCode: "#EDEDED",
-      lightSidebar: "#FFFFFF",
+      lightSidebar: "#F8F8F8",
       darkAccent: "#8CB4E8",
       darkBackground: "#1E2025",
       darkForeground: "#F1F2F4",
       darkSurface: "#292C32",
       darkInlineCode: "#333740",
-      darkSidebar: "#1E2025",
+      darkSidebar: "#292C32",
+    },
+    typography: {
+      uiFont: "serif",
+      codeFont: "menlo",
+      uiFontSize: 16,
+      codeFontSize: 13,
     },
   },
   {
@@ -258,13 +343,42 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
       lightForeground: "#2F2F2F",
       lightSurface: "#F8F8F8",
       lightInlineCode: "#EEEEEE",
-      lightSidebar: "#FEFEFE",
+      lightSidebar: "#F8F8F8",
       darkAccent: "#71B7E3",
       darkBackground: "#18191B",
       darkForeground: "#F2F2F2",
       darkSurface: "#242629",
       darkInlineCode: "#2E3033",
-      darkSidebar: "#18191B",
+      darkSidebar: "#242629",
+    },
+    typography: {
+      uiFont: "serif",
+      codeFont: "menlo",
+      uiFontSize: 16,
+      codeFontSize: 13,
+    },
+  },
+  {
+    id: "carbon",
+    palette: {
+      lightAccent: "#2D65A3",
+      lightBackground: "#FAFBFC",
+      lightForeground: "#252932",
+      lightSurface: "#F0F2F5",
+      lightInlineCode: "#E7EAF0",
+      lightSidebar: "#ECEFF3",
+      darkAccent: "#61AFEF",
+      darkBackground: "#282C34",
+      darkForeground: "#D7DAE0",
+      darkSurface: "#2C313C",
+      darkInlineCode: "#1D1F23",
+      darkSidebar: "#21252B",
+    },
+    typography: {
+      uiFont: "system",
+      codeFont: "fira-code",
+      uiFontSize: 14,
+      codeFontSize: 13,
     },
   },
 ];
@@ -275,13 +389,21 @@ export function getThemePreset(id: ThemePresetId): ThemePreset {
   return preset;
 }
 
+export function themePresetSettings(id: ThemePresetId): ThemeStudioSettings {
+  const preset = getThemePreset(id);
+  return { ...preset.palette, ...preset.typography };
+}
+
 export function themePresetIdOf(
   settings: ThemeStudioSettings,
 ): ThemePresetId | undefined {
-  return THEME_PRESETS.find((preset) =>
-    Object.entries(preset.palette).every(
-      ([field, value]) =>
-        settings[field as ThemeColorField].toUpperCase() === value,
-    ),
-  )?.id;
+  return THEME_PRESETS.find((preset) => {
+    const expected = { ...preset.palette, ...preset.typography };
+    return Object.entries(expected).every(([field, value]) => {
+      const actual = settings[field as keyof ThemeStudioSettings];
+      return typeof value === "string" && value.startsWith("#")
+        ? typeof actual === "string" && actual.toUpperCase() === value
+        : actual === value;
+    });
+  })?.id;
 }

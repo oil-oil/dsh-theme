@@ -228,7 +228,7 @@
   display: grid;
   width: 130px;
   height: 26px;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   overflow: hidden;
   border: 1px solid var(--appearance-border);
   border-radius: 7px;

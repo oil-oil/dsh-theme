@@ -17,7 +17,8 @@
 ## Features
 
 - Light, dark, and system appearance modes.
-- Fourteen curated palettes, including five new reading-oriented options: Graphite Geometry, Editorial Sepia, Midnight Blue, Folio Blue, and Porcelain Ink.
+- Fifteen curated themes, including five reading-oriented themes and the code-oriented Carbon Code theme.
+- Every preset applies its color hierarchy, UI font, code font, and type sizes as one visual profile.
 - Live accent, background, foreground, surface, and sidebar color controls.
 - Separate UI and code font families.
 - Separate UI and code font sizes.
@@ -55,6 +56,8 @@ DeepSeek Harness Developer Preview does not yet expose third-party settings name
 Harness does not currently expose a global radius token. `dsh-theme` intentionally avoids fragile global CSS overrides, so component radius customization is not included.
 
 The new reading palettes reinterpret color and tone as Harness light/dark semantic tokens. They do not copy Typora CSS, DOM selectors, or font files, and use independent display names.
+
+Theme modeling and compatibility rules are documented in [docs/theme-design.md](./docs/theme-design.md).
 
 ## License
 

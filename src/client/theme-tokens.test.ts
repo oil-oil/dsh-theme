@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_THEME_STUDIO_SETTINGS } from "../theme-settings.js";
-import { getThemePreset } from "./presets.js";
+import {
+  themePresetSettings,
+  type ThemePresetId,
+} from "./presets.js";
 import { buildThemeTokenOverrides } from "./theme-tokens.js";
 
-function settingsFor(id: Parameters<typeof getThemePreset>[0]) {
-  return { ...DEFAULT_THEME_STUDIO_SETTINGS, ...getThemePreset(id).palette };
+function settingsFor(id: ThemePresetId) {
+  return themePresetSettings(id);
 }
 
 describe("theme token overrides", () => {

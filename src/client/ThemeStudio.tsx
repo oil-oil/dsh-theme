@@ -177,6 +177,7 @@ function PalettePreview({
     settings[`${prefix}Foreground`],
     settings[`${prefix}Surface`],
     settings[`${prefix}InlineCode`],
+    settings[`${prefix}Sidebar`],
   ];
 
   return (

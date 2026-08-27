@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_THEME_STUDIO_SETTINGS } from "../theme-settings.js";
 import { en, zh } from "./locales.js";
 import {
   THEME_PRESET_IDS,
   THEME_PRESETS,
   getThemePreset,
   themePresetIdOf,
+  themePresetSettings,
 } from "./presets.js";
 
 function luminance(hex: string): number {
@@ -35,20 +35,24 @@ describe("theme presets", () => {
     expect(presetIds).toEqual([...THEME_PRESET_IDS]);
   });
 
-  it("recognizes a preset from its actual palette values", () => {
-    const proof = getThemePreset("proof");
-    expect(
-      themePresetIdOf({ ...DEFAULT_THEME_STUDIO_SETTINGS, ...proof.palette }),
-    ).toBe("proof");
+  it("recognizes a preset from its complete color and typography settings", () => {
+    expect(themePresetIdOf(themePresetSettings("proof"))).toBe("proof");
   });
 
   it("treats an edited preset as a custom palette", () => {
-    const proof = getThemePreset("proof");
     expect(
       themePresetIdOf({
-        ...DEFAULT_THEME_STUDIO_SETTINGS,
-        ...proof.palette,
+        ...themePresetSettings("proof"),
         lightAccent: "#775533",
+      }),
+    ).toBeUndefined();
+  });
+
+  it("treats typography edits as customization instead of mislabeling a preset", () => {
+    expect(
+      themePresetIdOf({
+        ...themePresetSettings("editorial"),
+        uiFont: "system",
       }),
     ).toBeUndefined();
   });
@@ -61,6 +65,7 @@ describe("theme presets", () => {
         const foreground = palette[`${prefix}Foreground`];
         const surface = palette[`${prefix}Surface`];
         const inlineCode = palette[`${prefix}InlineCode`];
+        const sidebar = palette[`${prefix}Sidebar`];
         const accent = palette[`${prefix}Accent`];
 
         expect(
@@ -76,6 +81,10 @@ describe("theme presets", () => {
           `${id} ${mode} inline code text`,
         ).toBeGreaterThanOrEqual(7);
         expect(
+          contrast(foreground, sidebar),
+          `${id} ${mode} sidebar text`,
+        ).toBeGreaterThanOrEqual(7);
+        expect(
           contrast(accent, background),
           `${id} ${mode} accent`,
         ).toBeGreaterThanOrEqual(4.5);
@@ -83,15 +92,38 @@ describe("theme presets", () => {
     }
   });
 
-  it("keeps sidebars on the clean base background", () => {
-    for (const { id, palette } of THEME_PRESETS) {
-      expect(palette.lightSidebar, `${id} light sidebar`).toBe(
+  it("preserves deliberate surface hierarchy in reading and code themes", () => {
+    for (const id of [
+      "graphite",
+      "editorial",
+      "midnight",
+      "folio",
+      "porcelain",
+      "carbon",
+    ] as const) {
+      const { palette } = getThemePreset(id);
+      expect(palette.lightSidebar, `${id} light sidebar`).not.toBe(
         palette.lightBackground,
       );
-      expect(palette.darkSidebar, `${id} dark sidebar`).toBe(
+      expect(palette.darkSidebar, `${id} dark sidebar`).not.toBe(
         palette.darkBackground,
       );
     }
+  });
+
+  it("binds reading presets to intentional typography", () => {
+    for (const id of ["editorial", "folio", "porcelain"] as const) {
+      const { typography } = getThemePreset(id);
+      expect(typography.uiFont, `${id} reading font`).toBe("serif");
+      expect(typography.uiFontSize, `${id} reading size`).toBe(16);
+    }
+
+    expect(getThemePreset("carbon").typography).toEqual({
+      uiFont: "system",
+      codeFont: "fira-code",
+      uiFontSize: 14,
+      codeFontSize: 13,
+    });
   });
 
   it("publishes adapted reading palettes under independent names", () => {
