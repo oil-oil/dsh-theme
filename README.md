@@ -17,7 +17,7 @@
 ## Features
 
 - Light, dark, and system appearance modes.
-- Nine curated palettes: Clear Blue, Paper Green, Forest Green, Cool White, Warm Sand, Cool Violet, Soft Gray, High Contrast, and Rose Mist.
+- Fourteen curated palettes, including five new reading-oriented options: Graphite Geometry, Editorial Sepia, Midnight Blue, Folio Blue, and Porcelain Ink.
 - Live accent, background, foreground, surface, and sidebar color controls.
 - Separate UI and code font families.
 - Separate UI and code font sizes.
@@ -53,6 +53,8 @@ The plugin uses the official Harness Theme and Slot APIs. Font families and sema
 DeepSeek Harness Developer Preview does not yet expose third-party settings namespaces to Web clients. Theme values are therefore stored under the current Harness origin in browser storage; they do not sync across browsers or profiles on different origins.
 
 Harness does not currently expose a global radius token. `dsh-theme` intentionally avoids fragile global CSS overrides, so component radius customization is not included.
+
+The new reading palettes reinterpret color and tone as Harness light/dark semantic tokens. They do not copy Typora CSS, DOM selectors, or font files, and use independent display names.
 
 ## License
 

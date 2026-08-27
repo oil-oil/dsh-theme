@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { DEFAULT_THEME_STUDIO_SETTINGS } from "../theme-settings.js";
-import { THEME_PRESETS, getThemePreset, themePresetIdOf } from "./presets.js";
+import { en, zh } from "./locales.js";
+import {
+  THEME_PRESET_IDS,
+  THEME_PRESETS,
+  getThemePreset,
+  themePresetIdOf,
+} from "./presets.js";
 
 function luminance(hex: string): number {
   const channels = hex
@@ -22,6 +28,13 @@ function contrast(first: string, second: string): number {
 }
 
 describe("theme presets", () => {
+  it("keeps the public preset id list aligned with the palettes", () => {
+    const presetIds = THEME_PRESETS.map((preset) => preset.id);
+
+    expect(new Set(presetIds).size).toBe(presetIds.length);
+    expect(presetIds).toEqual([...THEME_PRESET_IDS]);
+  });
+
   it("recognizes a preset from its actual palette values", () => {
     const proof = getThemePreset("proof");
     expect(
@@ -78,6 +91,33 @@ describe("theme presets", () => {
       expect(palette.darkSidebar, `${id} dark sidebar`).toBe(
         palette.darkBackground,
       );
+    }
+  });
+
+  it("publishes adapted reading palettes under independent names", () => {
+    const sourceThemeNames = [
+      "gothic",
+      "newsprint",
+      "night",
+      "pixyll",
+      "whitey",
+    ];
+    const adaptedPresetIds = [
+      "graphite",
+      "editorial",
+      "midnight",
+      "folio",
+      "porcelain",
+    ] as const;
+
+    expect(adaptedPresetIds).toHaveLength(sourceThemeNames.length);
+    for (const id of adaptedPresetIds) {
+      expect(THEME_PRESETS.some((preset) => preset.id === id)).toBe(true);
+      expect(sourceThemeNames).not.toContain(id);
+      expect(sourceThemeNames).not.toContain(
+        en[`preset.${id}`].toLowerCase(),
+      );
+      expect(zh[`preset.${id}`]).not.toBe("");
     }
   });
 });

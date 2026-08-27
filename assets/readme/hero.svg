@@ -16,7 +16,7 @@
 
     <g transform="translate(0 246)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="650">
       <rect width="132" height="40" rx="20" fill="#E9EFFF"/>
-      <text x="66" y="26" text-anchor="middle" fill="#3158B7">9 PALETTES</text>
+      <text x="66" y="26" text-anchor="middle" fill="#3158B7">14 PALETTES</text>
       <rect x="144" width="142" height="40" rx="20" fill="#EEF6F1"/>
       <text x="215" y="26" text-anchor="middle" fill="#347055">LIVE PREVIEW</text>
       <rect x="298" width="132" height="40" rx="20" fill="#F2F4F7"/>
