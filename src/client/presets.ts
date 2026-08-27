@@ -271,7 +271,7 @@ export const THEME_PRESETS: readonly ThemePreset[] = [
     palette: {
       lightAccent: "#065588",
       lightBackground: "#F3F2EE",
-      lightForeground: "#1F0909",
+      lightForeground: "#2F2C29",
       lightSurface: "#E8E7DF",
       lightInlineCode: "#DAD8D0",
       lightSidebar: "#E8E7DF",

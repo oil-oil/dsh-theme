@@ -154,28 +154,38 @@ export function buildThemeTokenOverrides(
     ...typography(settings),
     "--dsw-alias-bg-base": pair((colors) => colors.background),
     "--dsw-alias-bg-layer-1": pair((colors) => colors.surface),
-    "--dsw-alias-bg-layer-2": pair((colors) =>
-      mix(colors.foreground, 5, colors.surface),
-    ),
-    "--dsw-alias-bg-layer-3": pair((colors) =>
-      mix(colors.foreground, 8, colors.surface),
-    ),
-    "--dsw-alias-bg-module-platform": pair((colors) =>
-      mix(colors.foreground, 5, colors.surface),
-    ),
-    "--dsw-alias-bg-overlay": pair((colors) => colors.surface),
-    "--dsw-alias-border-l1": pair((colors) =>
-      mix(colors.foreground, 14, colors.background),
-    ),
-    "--dsw-alias-border-l2": pair((colors) =>
-      mix(colors.foreground, 22, colors.background),
-    ),
-    "--dsw-alias-border-l3": pair((colors) =>
-      mix(colors.foreground, 28, colors.background),
-    ),
-    "--dsw-alias-border-l4": pair((colors) =>
-      mix(colors.foreground, 36, colors.background),
-    ),
+    "--dsw-alias-bg-layer-2": {
+      light: mix(light.background, 30, "#FFFFFF"),
+      dark: mix("#FFFFFF", 6, dark.surface),
+    },
+    "--dsw-alias-bg-layer-3": {
+      light: mix(light.background, 15, "#FFFFFF"),
+      dark: mix("#FFFFFF", 10, dark.surface),
+    },
+    "--dsw-alias-bg-module-platform": {
+      light: mix("#000000", 4, light.surface),
+      dark: mix("#FFFFFF", 6, dark.surface),
+    },
+    "--dsw-alias-bg-overlay": {
+      light: mix(light.background, 10, "#FFFFFF"),
+      dark: mix("#FFFFFF", 12, dark.surface),
+    },
+    "--dsw-alias-border-l1": {
+      light: mix("#000000", 8, light.background),
+      dark: mix("#FFFFFF", 10, dark.background),
+    },
+    "--dsw-alias-border-l2": {
+      light: mix("#000000", 12, light.background),
+      dark: mix("#FFFFFF", 16, dark.background),
+    },
+    "--dsw-alias-border-l3": {
+      light: mix("#000000", 18, light.background),
+      dark: mix("#FFFFFF", 22, dark.background),
+    },
+    "--dsw-alias-border-l4": {
+      light: mix("#000000", 26, light.background),
+      dark: mix("#FFFFFF", 30, dark.background),
+    },
     "--dsw-alias-brand-primary": pair((colors) => colors.accent),
     "--dsw-alias-button-info-fill": pair((colors) => colors.accent),
     "--dsw-alias-button-info-hover": {
@@ -202,28 +212,33 @@ export function buildThemeTokenOverrides(
     "--dsw-alias-state-business-tertiary": pair((colors) =>
       mix(colors.accent, 12, colors.background),
     ),
-    "--dsw-alias-interactive-bg-hover": pair((colors) =>
-      mix(colors.foreground, 6, colors.background),
-    ),
-    "--dsw-alias-interactive-bg-hover-solid": pair((colors) =>
-      mix(colors.foreground, 6, colors.surface),
-    ),
+    "--dsw-alias-interactive-bg-hover": {
+      light: mix("#000000", 5, light.background),
+      dark: mix("#FFFFFF", 7, dark.background),
+    },
+    "--dsw-alias-interactive-bg-hover-solid": {
+      light: mix("#000000", 5, light.surface),
+      dark: mix("#FFFFFF", 7, dark.surface),
+    },
     "--dsw-alias-interactive-bg-hover-accent": pair((colors) =>
-      mix(colors.foreground, 14, colors.background),
+      mix(colors.accent, 10, colors.background),
     ),
-    "--dsw-alias-interactive-bg-active": pair((colors) =>
-      mix(colors.foreground, 10, colors.background),
-    ),
+    "--dsw-alias-interactive-bg-active": {
+      light: mix("#000000", 9, light.background),
+      dark: mix("#FFFFFF", 11, dark.background),
+    },
     "--dsw-specific-sidebar-fill": pair((colors) => colors.sidebar),
     "--dsw-specific-sidebar-nav-item-active-accent": pair((colors) =>
       mix(colors.accent, 12, colors.sidebar),
     ),
-    "--dsw-specific-sidebar-nav-item-active": pair((colors) =>
-      mix(colors.foreground, 10, colors.sidebar),
-    ),
-    "--dsw-specific-sidebar-nav-item-hover": pair((colors) =>
-      mix(colors.foreground, 6, colors.sidebar),
-    ),
+    "--dsw-specific-sidebar-nav-item-active": {
+      light: mix("#000000", 9, light.sidebar),
+      dark: mix("#FFFFFF", 11, dark.sidebar),
+    },
+    "--dsw-specific-sidebar-nav-item-hover": {
+      light: mix("#000000", 5, light.sidebar),
+      dark: mix("#FFFFFF", 7, dark.sidebar),
+    },
     "--dsw-specific-bubble": pair((colors) =>
       mix(colors.accent, 10, colors.background),
     ),

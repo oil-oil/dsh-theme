@@ -105,6 +105,13 @@ export const DEFAULT_THEME_STUDIO_SETTINGS: ThemeStudioSettings = {
 
 const HEX_COLOR = /^#[\dA-F]{6}$/i;
 
+const LEGACY_EDITORIAL_SIGNATURE = {
+  lightAccent: "#065588",
+  lightBackground: "#F3F2EE",
+  lightForeground: "#1F0909",
+  lightSurface: "#E8E7DF",
+} as const;
+
 export function isHexColor(value: unknown): value is string {
   return typeof value === "string" && HEX_COLOR.test(value);
 }
@@ -145,7 +152,15 @@ export function decodeThemeStudioSettings(
 ): ThemeStudioSettings | undefined {
   if (section === null || typeof section !== "object") return undefined;
 
-  const record = section as Record<string, unknown>;
+  const sourceRecord = section as Record<string, unknown>;
+  const isLegacyEditorial = Object.entries(LEGACY_EDITORIAL_SIGNATURE).every(
+    ([field, value]) =>
+      typeof sourceRecord[field] === "string" &&
+      sourceRecord[field].toUpperCase() === value,
+  );
+  const record = isLegacyEditorial
+    ? { ...sourceRecord, lightForeground: "#2F2C29" }
+    : sourceRecord;
   for (const field of LEGACY_THEME_COLOR_FIELDS) {
     if (!isHexColor(record[field])) return undefined;
   }

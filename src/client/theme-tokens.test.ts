@@ -31,13 +31,42 @@ describe("theme token overrides", () => {
     const tokens = buildThemeTokenOverrides(settings);
 
     expect(tokens["--dsw-alias-interactive-bg-hover"]).toEqual({
-      light: `color-mix(in oklch, ${settings.lightForeground} 6%, ${settings.lightBackground})`,
-      dark: `color-mix(in oklch, ${settings.darkForeground} 6%, ${settings.darkBackground})`,
+      light: `color-mix(in oklch, #000000 5%, ${settings.lightBackground})`,
+      dark: `color-mix(in oklch, #FFFFFF 7%, ${settings.darkBackground})`,
     });
     expect(tokens["--dsw-specific-sidebar-nav-item-active-accent"]).toEqual({
       light: `color-mix(in oklch, ${settings.lightAccent} 12%, ${settings.lightSidebar})`,
       dark: `color-mix(in oklch, ${settings.darkAccent} 12%, ${settings.darkSidebar})`,
     });
+  });
+
+  it("keeps raised surfaces neutral instead of tinting them with text color", () => {
+    const settings = settingsFor("editorial");
+    const tokens = buildThemeTokenOverrides(settings);
+
+    expect(tokens["--dsw-alias-bg-layer-2"]).toEqual({
+      light: `color-mix(in oklch, ${settings.lightBackground} 30%, #FFFFFF)`,
+      dark: `color-mix(in oklch, #FFFFFF 6%, ${settings.darkSurface})`,
+    });
+    expect(tokens["--dsw-alias-bg-overlay"]).toEqual({
+      light: `color-mix(in oklch, ${settings.lightBackground} 10%, #FFFFFF)`,
+      dark: `color-mix(in oklch, #FFFFFF 12%, ${settings.darkSurface})`,
+    });
+
+    for (const token of [
+      "--dsw-alias-bg-layer-2",
+      "--dsw-alias-bg-layer-3",
+      "--dsw-alias-bg-module-platform",
+      "--dsw-alias-bg-overlay",
+      "--dsw-alias-border-l1",
+      "--dsw-alias-border-l2",
+      "--dsw-alias-border-l3",
+      "--dsw-alias-border-l4",
+    ] as const) {
+      expect(JSON.stringify(tokens[token]), token).not.toContain(
+        settings.lightForeground,
+      );
+    }
   });
 
   it("themes the running status, composer action, and sent message bubble", () => {

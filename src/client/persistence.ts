@@ -27,11 +27,13 @@ export function loadThemeStudioSettings(
   try {
     const raw = storage.getItem(THEME_STUDIO_STORAGE_KEY);
     if (raw === null) return { ...DEFAULT_THEME_STUDIO_SETTINGS };
-    return (
-      decodeThemeStudioSettings(JSON.parse(raw)) ?? {
-        ...DEFAULT_THEME_STUDIO_SETTINGS,
-      }
-    );
+    const parsed = JSON.parse(raw);
+    const decoded = decodeThemeStudioSettings(parsed);
+    if (decoded === undefined) return { ...DEFAULT_THEME_STUDIO_SETTINGS };
+    if (JSON.stringify(decoded) !== JSON.stringify(parsed)) {
+      saveThemeStudioSettings(storage, decoded);
+    }
+    return decoded;
   } catch {
     return { ...DEFAULT_THEME_STUDIO_SETTINGS };
   }

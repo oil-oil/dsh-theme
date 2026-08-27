@@ -68,6 +68,29 @@ describe("theme persistence", () => {
     });
   });
 
+  it("migrates the reddish legacy editorial foreground", () => {
+    const legacyEditorial = {
+      ...DEFAULT_THEME_STUDIO_SETTINGS,
+      ...getThemePreset("editorial").palette,
+      lightForeground: "#1F0909",
+      lightSidebar: "#F3F2EE",
+      darkSidebar: "#211C1A",
+      uiFont: "system",
+      codeFont: "sf-mono",
+      uiFontSize: 14,
+      codeFontSize: 14,
+    };
+    const storage = memoryStorage(JSON.stringify(legacyEditorial));
+
+    expect(loadThemeStudioSettings(storage)).toEqual({
+      ...legacyEditorial,
+      lightForeground: "#2F2C29",
+    });
+    expect(
+      JSON.parse(storage.values.get(THEME_STUDIO_STORAGE_KEY)!),
+    ).toMatchObject({ lightForeground: "#2F2C29" });
+  });
+
   it("reports a rejected write without changing the preview source", () => {
     const storage: ThemeStudioStorage = {
       getItem: () => null,
