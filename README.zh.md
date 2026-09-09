@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/oil-oil/dsh-theme/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/oil-oil/dsh-theme/ci.yml?style=flat-square&amp;label=CI"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3167E3?style=flat-square"></a>
-  <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-0.1.0--rc.6-3167E3?style=flat-square">
+  <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-0.1.2--rc.1-3167E3?style=flat-square">
 </p>
 
 `dsh-theme` 是一个独立的社区插件，用于定制 DeepSeek Harness Web UI。修改会立即生效，并在当前浏览器刷新后自动恢复。
@@ -32,6 +32,8 @@ npx @deepseek-ai/dsh plugin --profile web add github:oil-oil/dsh-theme
 
 重启 `web` profile，然后打开**设置 → 外观**。
 
+`0.2.0` 已适配 Harness `0.1.2-rc.1`（DSH Desktop `2.0.5` 内置版本）。旧版插件出现 `dsh-client-runtime/client` 加载错误时，请更新插件后重启。安装、更新和版本核对见[兼容说明](./docs/compatibility.md)。
+
 ## 开发
 
 ```sh
@@ -51,7 +53,7 @@ npx @deepseek-ai/dsh plugin --profile web add ./dsh-theme
 
 插件只使用 Harness 官方 Theme 和 Slot API，因此可以在不替换 Harness 组件的情况下修改字体类型和语义字号。
 
-DeepSeek Harness Developer Preview 暂未向 Web 客户端开放第三方设置命名空间，因此主题值保存在当前 Harness 地址对应的浏览器存储中，不会同步到其他浏览器或不同地址下的 profile。
+主题值保存在当前 Harness 地址对应的浏览器存储中，不会同步到其他浏览器或不同地址下的 profile。这是插件选择的保存范围。
 
 Harness 目前没有提供统一的全局圆角 Token。`dsh-theme` 不使用脆弱的全局 CSS 覆盖，因此暂不支持修改组件圆角。
 

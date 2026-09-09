@@ -1,4 +1,5 @@
 import { readFile, stat } from "node:fs/promises";
+import { clientRequires, validateClientRequires } from "./client-loader.mjs";
 
 const clientPath = new URL("../lib/client.js", import.meta.url);
 const hostPath = new URL("../lib/index.js", import.meta.url);
@@ -24,4 +25,6 @@ if (!client.includes('id: "dsh-theme"')) {
   throw new Error("Client bundle does not register dsh-theme");
 }
 
-console.log(`Validated dsh-theme client bundle: ${size} bytes`);
+validateClientRequires(client);
+
+console.log(`客户端产物已验证：${size} 字节；共享模块：${clientRequires(client).join(", ")}`);

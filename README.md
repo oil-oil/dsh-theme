@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/oil-oil/dsh-theme/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/oil-oil/dsh-theme/ci.yml?style=flat-square&amp;label=CI"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-3167E3?style=flat-square"></a>
-  <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-0.1.0--rc.6-3167E3?style=flat-square">
+  <img alt="DeepSeek Harness" src="https://img.shields.io/badge/DeepSeek%20Harness-0.1.2--rc.1-3167E3?style=flat-square">
 </p>
 
 `dsh-theme` is a standalone community plugin for customizing the DeepSeek Harness Web UI. Changes are applied immediately and restored on refresh in the current browser.
@@ -32,6 +32,8 @@ npx @deepseek-ai/dsh plugin --profile web add github:oil-oil/dsh-theme
 
 Restart the `web` profile, then open **Settings → Appearance**.
 
+`0.2.0` 已适配 Harness `0.1.2-rc.1`（DSH Desktop `2.0.5` 内置版本）。旧版插件出现 `dsh-client-runtime/client` 加载错误时，请更新插件后重启。安装、更新和版本核对见[兼容说明](./docs/compatibility.md)。
+
 ## Development
 
 ```sh
@@ -51,7 +53,7 @@ npx @deepseek-ai/dsh plugin --profile web add ./dsh-theme
 
 The plugin uses the official Harness Theme and Slot APIs. Font families and semantic font sizes can therefore be changed without replacing Harness components.
 
-DeepSeek Harness Developer Preview does not yet expose third-party settings namespaces to Web clients. Theme values are therefore stored under the current Harness origin in browser storage; they do not sync across browsers or profiles on different origins.
+主题值保存在当前 Harness 地址对应的浏览器存储中，不会同步到其他浏览器或不同地址下的 profile。这是插件选择的保存范围。
 
 Harness does not currently expose a global radius token. `dsh-theme` intentionally avoids fragile global CSS overrides, so component radius customization is not included.
 
