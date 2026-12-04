@@ -68,3 +68,6 @@ Theme modeling and compatibility rules are documented in [docs/theme-design.md](
 ---
 
 This is an independent community project and is not affiliated with or endorsed by DeepSeek. The DeepSeek Harness logo is sourced from the [official DeepSeek Harness repository](https://github.com/deepseek-ai/deepseek-harness) and is used only to identify the compatible platform.
+## Related reading
+
+- [《一文读懂 DeepSeek Super-agent》](https://book.oiloil.org/articles/deepseek-super-agent-architecture?utm_source=github&utm_medium=referral&utm_campaign=dsh-theme-readme) — Chinese notes on DeepSeek Agent & Harness on [Oil Book](https://book.oiloil.org/?utm_source=github&utm_medium=referral&utm_campaign=dsh-theme-readme).
